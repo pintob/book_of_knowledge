@@ -1,0 +1,7 @@
+{
+    "deckcount": 40, 
+    "name": [["icc", 7], ["RM", 3], ["RS", 4], ["SP:greed", 3], ["prayer", 3], ["vision", 3], ["QS", 7]], 
+    "ideal_hands": [["icc"], ["prayer"], ["RM", "RS"]], 
+    "dark_names": ["prayer", "vision", "QS"], 
+    "gamble_name": "vision"
+}
