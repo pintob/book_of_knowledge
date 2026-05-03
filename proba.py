@@ -121,10 +121,11 @@ def consistency_with_gamble(
 
 def process(parameter: str):
      dico = json.loads(parameter)
+     sorted_name_ratio = sorted(dico["name"], key=lambda x: x[0])
      return consistency_with_gamble(
         dico["deckcount"],
-        sorted([c[1] for c in dico["name"]]),
-        sorted([c[0] for c in dico["name"]]),
+        [pair[1] for pair in sorted_name_ratio],
+        [pair[0] for pair in sorted_name_ratio],
         sorted(dico["ideal_hands"]),
         sorted(dico["dark_names"]),
         dico["gamble_name"],
@@ -148,21 +149,20 @@ def processCompare(key: str):
             with open("data/" + elem) as f:
                 parameter = f.read()
             result[elem] = process(parameter)
-
             print(f"\rProcessing {elem} done", flush=True)
-
-
 
     size = max([len(key) for key in result.keys()]) - 5
 
     print("-" * (size + 30))
-    print(f"| {'Deck Name':^{size}} | no allure | with allure |")
+    print(f"| {'Deck Name':^{size}} | no allure |    allure   |")
     print("-" * (size + 30))
     for key in result.keys():  
         (total, base) = result[key]
         key = key[:-5] # remove .json
+        total = round(total * 100, 7)
+        base = round(base * 100, 7)
 
-        print(f"| {key:^{size}} | {base:^7}% |  {total:^7}%  |")
+        print(f"| {key:^{size}} | {base:^8}% |  {total:^8}%  |")
         print("-" * (size + 30))
 
 

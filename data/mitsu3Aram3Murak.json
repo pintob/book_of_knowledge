@@ -1,7 +1,19 @@
 {
     "deckcount": 40, 
-    "name": [["icc", 11], ["RM", 4], ["RS", 4], ["SP:greed", 3]], 
-    "ideal_hands": [["icc"], ["prayer"], ["RM", "RS"]], 
+    "name": [
+            ["icc", 11], 
+            ["RM", 3],   
+            ["Mirror", 2],
+            ["RS", 4], 
+            ["SP:greed", 3],
+            ["LVL4", 3] 
+        ], 
+    "ideal_hands": [
+        ["icc"], 
+        ["RM", "RS"],
+        ["Mirror", "RM", "RM"],
+        ["Mirror", "RM", "LVL4", "LVL4"]
+    ], 
     "dark_names": [], 
     "gamble_name": "None"
 }
